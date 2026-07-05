@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>C.V.E.M.  Class (IV) Batch | Abhisek Sir</title>
+    <meta property="og:title" content="C.V.E.M.  Class (IV) Batch | Abhisek Sir">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* === Onyx & Luminous Gold Theme === */
+        :root {
+            --bg-deep: #050505;
+            --glass-bg: rgba(15, 15, 18, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --gold-light: #FDE047;
+            --gold-rich: #D4AF37;
+            --gold-dark: #A18222;
+            --text-main: #FFFFFF;
+            --text-muted: #9CA3AF;
+            --correct-grad: linear-gradient(135deg, #065F46 0%, #047857 100%);
+            --wrong-grad: linear-gradient(135deg, #991B1B 0%, #BE123C 100%);
+            --font-ui: 'Montserrat', sans-serif;
+            --font-luxury: 'Cinzel', serif;
+            --smooth-ease: cubic-bezier(0.2, 0.8, 0.2, 1.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-ui);
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-bottom: 140px;
+        }
+
+        /* === Hardware-Accelerated Ambient Background === */
+        .ambient-canvas {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -1; overflow: hidden; pointer-events: none;
+            background: radial-gradient(circle at 50% 0%, #121217 0%, var(--bg-deep) 100%);
+        }
+        .glow-orb {
+            position: absolute; border-radius: 50%; filter: blur(120px);
+            will-change: transform;
+            animation: floatOrb 20s infinite alternate ease-in-out;
+        }
+        .orb-left { width: 50vw; height: 50vw; background: rgba(212, 175, 55, 0.12); top: -10%; left: -20%; }
+        .orb-right { width: 40vw; height: 40vw; background: rgba(255, 255, 255, 0.04); bottom: -10%; right: -10%; animation-delay: -10s; }
+
+        @keyframes floatOrb {
+            0% { transform: translate3d(0, 0, 0) scale(1); }
+            100% { transform: translate3d(5vw, 5vh, 0) scale(1.1); }
+        }
+
+        /* === Briefing Room (Start Screen) === */
+        .welcome-screen {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(5, 5, 5, 0.9); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            display: flex; justify-content: center; align-items: flex-start;
+            overflow-y: auto; padding: 40px 20px;
+            z-index: 2000; transition: opacity 0.6s ease, visibility 0.6s;
+            will-change: opacity;
+        }
+        .welcome-screen.hidden { opacity: 0; visibility: hidden; }
+
+        .briefing-card {
+            background: linear-gradient(180deg, rgba(15,15,18,0.95), rgba(5,5,5,0.98));
+            border: 1px solid var(--gold-rich); border-radius: 20px;
+            padding: 40px; max-width: 650px; width: 100%; text-align: center;
+            margin: auto; box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+            will-change: transform; animation: pulseCard 4s infinite alternate ease-in-out;
+        }
+        @keyframes pulseCard { from { transform: scale(1); } to { transform: scale(1.02); } }
+
+        .briefing-title { font-family: var(--font-luxury); font-size: 2.2rem; color: #FFF; line-height: 1.1; margin-bottom: 5px; }
+        .briefing-subtitle { color: var(--gold-light); font-size: 0.75rem; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 25px; }
+        
+        .protocol-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 30px; text-align: left; }
+        .protocol-item { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); padding: 15px; border-radius: 12px; transition: transform 0.3s ease, border-color 0.3s; will-change: transform; }
+        .protocol-item:hover { transform: translateY(-5px); border-color: rgba(212,175,55,0.4); }
+        .protocol-icon { font-size: 1.3rem; margin-bottom: 8px; color: var(--gold-rich); }
+        .protocol-title { font-family: var(--font-luxury); font-size: 1rem; color: #FFF; margin-bottom: 4px; font-weight: 600; }
+        .protocol-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.4; }
+
+        .start-btn {
+            background: linear-gradient(135deg, var(--gold-rich), var(--gold-dark)); color: #000;
+            font-family: var(--font-ui); font-size: 0.95rem; font-weight: 700;
+            padding: 14px 35px; border: none; border-radius: 100px;
+            text-transform: uppercase; letter-spacing: 1.5px; cursor: pointer;
+            box-shadow: 0 10px 20px rgba(212,175,55,0.3); transition: transform 0.3s ease;
+            will-change: transform;
+        }
+        .start-btn:hover { transform: scale(1.05); }
+
+        /* === Dashboard Header === */
+        header {
+            max-width: 1000px; margin: 40px auto; padding: 0 20px;
+            display: flex; justify-content: space-between; align-items: center;
+            opacity: 0; transform: translateY(-15px); transition: opacity 0.8s ease 0.3s, transform 0.8s ease 0.3s;
+            will-change: opacity, transform;
+        }
+        body.started header { opacity: 1; transform: translateY(0); }
+
+        .title-wrapper h1 {
+            font-family: var(--font-luxury); font-size: 2.5rem; line-height: 1.1;
+            background: linear-gradient(to right, #FFF, var(--gold-rich), #FFF);
+            background-size: 200% auto; -webkit-background-clip: text; color: transparent;
+            animation: shine 6s linear infinite; font-weight: 600;
+        }
+        @keyframes shine { to { background-position: 200% center; } }
+        .title-wrapper p { color: var(--gold-light); font-size: 0.75rem; font-weight: 500; letter-spacing: 5px; text-transform: uppercase; margin-top: 5px; }
+
+        /* HUD */
+        .hud-container { display: flex; gap: 15px; }
+        .hud-box {
+            background: linear-gradient(145deg, rgba(255,255,255,0.03), rgba(0,0,0,0.6));
+            border: 1px solid var(--glass-border); border-top: 1px solid rgba(255,255,255,0.15);
+            border-radius: 16px; padding: 12px 20px; text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4); min-width: 120px;
+        }
+        .hud-box small { display: block; color: var(--text-muted); font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; }
+        .hud-box .hud-val { font-family: var(--font-luxury); font-size: 1.8rem; color: var(--gold-light); font-weight: 600; line-height: 1.2; text-shadow: 0 0 10px rgba(212,175,55,0.3); }
+
+        #timer-val { animation: pulseTime 1.5s infinite alternate; }
+        @keyframes pulseTime { from { opacity: 0.8; } to { opacity: 1; } }
+
+        /* === 3D Question Cards === */
+        main { max-width: 1000px; margin: 0 auto; padding: 0 20px; display: none; }
+        body.started main { display: block; }
+        
+        .section-banner { font-family: var(--font-luxury); font-size: 2rem; color: #FFF; margin: 50px 0 30px; text-align: center; }
+
+        .q-card {
+            background: var(--glass-bg); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border); border-top: 1px solid rgba(212, 175, 55, 0.4);
+            border-radius: 20px; padding: 40px; margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: transform 0.4s ease, border-color 0.4s ease;
+            animation: slideIn 0.6s var(--smooth-ease) backwards;
+            will-change: transform, opacity;
+        }
+        .q-card:hover { transform: translateY(-4px); border-color: rgba(212, 175, 55, 0.4); }
+        @keyframes slideIn { from { opacity: 0; transform: translate3d(0, 30px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+
+        .q-badge {
+            display: inline-block; background: rgba(212,175,55,0.1); border: 1px solid rgba(212,175,55,0.2); color: var(--gold-light);
+            padding: 5px 14px; border-radius: 50px; font-size: 0.75rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 20px;
+        }
+        .q-text { font-family: var(--font-luxury); font-size: 1.5rem; font-weight: 500; color: #FFF; margin-bottom: 25px; line-height: 1.4; }
+
+        /* === Interactive Options === */
+        .options-container { display: flex; flex-direction: column; gap: 12px; }
+        .opt-btn {
+            background: rgba(0, 0, 0, 0.5); border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 12px; padding: 18px 25px; cursor: pointer; text-align: left;
+            transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+            will-change: transform;
+        }
+        .opt-btn:hover { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.2); transform: translateX(5px); }
+        .opt-content { display: flex; justify-content: space-between; align-items: center; font-size: 1.05rem; color: #E2E8F0; font-weight: 400; transition: color 0.3s; }
+
+        .logic-panel { max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.5s ease, opacity 0.4s ease; font-size: 0.9rem; line-height: 1.6; }
+        .opt-btn.active .logic-panel { max-height: 300px; opacity: 1; margin-top: 15px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.1); }
+
+        .opt-btn.correct { background: var(--correct-grad); border-color: #34D399; }
+        .opt-btn.wrong { background: var(--wrong-grad); border-color: #F87171; }
+        .opt-btn.correct .opt-content, .opt-btn.correct .logic-panel, .opt-btn.wrong .opt-content, .opt-btn.wrong .logic-panel { color: #FFF; font-weight: 500;}
+
+        /* === Floating "Control Center" Dock === */
+        .control-dock {
+            position: fixed; bottom: 25px; left: 50%; transform: translate3d(-50%, 150px, 0);
+            background: rgba(10, 10, 12, 0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border); border-top: 1px solid rgba(212,175,55,0.3);
+            border-radius: 100px; display: flex; align-items: center; justify-content: space-between;
+            padding: 10px 15px; z-index: 100; box-shadow: 0 15px 40px rgba(0,0,0,0.8);
+            width: max-content; max-width: 95%; transition: transform 0.8s var(--smooth-ease) 0.5s;
+            will-change: transform;
+        }
+        body.started .control-dock { transform: translate3d(-50%, 0, 0); }
+
+        .tab-menu { display: flex; gap: 8px; }
+        .tab-btn {
+            background: transparent; border: none; color: var(--text-muted);
+            padding: 12px 22px; border-radius: 100px; font-family: var(--font-ui);
+            font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: all 0.3s;
+            text-transform: uppercase; letter-spacing: 1.5px;
+        }
+        .tab-btn:hover { color: #FFF; background: rgba(255,255,255,0.05); }
+        .tab-btn.active { background: linear-gradient(135deg, var(--gold-rich), var(--gold-dark)); color: #000; box-shadow: 0 5px 15px rgba(212,175,55,0.3); }
+
+        .signature-block {
+            display: flex; flex-direction: column; align-items: center;
+            margin: 0 35px; border-left: 1px solid rgba(255,255,255,0.1); border-right: 1px solid rgba(255,255,255,0.1); padding: 0 35px;
+        }
+        .sig-sub { font-size: 0.5rem; font-weight: 600; color: var(--text-muted); letter-spacing: 4px; text-transform: uppercase; margin-bottom: 2px; }
+        .sig-main { font-family: var(--font-luxury); font-size: 1.5rem; color: var(--gold-rich); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+
+        .report-btn {
+            background: rgba(255,255,255,0.05); color: var(--gold-light);
+            border: 1px solid var(--gold-rich); padding: 12px 25px; border-radius: 100px;
+            font-family: var(--font-ui); font-size: 0.8rem; font-weight: 600;
+            text-transform: uppercase; letter-spacing: 1px; cursor: pointer; transition: transform 0.3s, background 0.3s; margin-left: 5px;
+            will-change: transform;
+        }
+        .report-btn:hover { background: var(--gold-rich); color: #000; transform: scale(1.05); }
+
+        /* === Grand Report Modal (Proper Report Card) === */
+        .modal-wrap {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(0,0,0,0.85); backdrop-filter: blur(15px);
+            display: flex; justify-content: center; align-items: center;
+            z-index: 1000; opacity: 0; pointer-events: none; transition: opacity 0.5s ease;
+            overflow-y: auto; padding: 20px;
+        }
+        .modal-wrap.active { opacity: 1; pointer-events: all; }
+        
+        .modal-card {
+            background: linear-gradient(180deg, #111, #050505); border: 1px solid var(--gold-rich); border-radius: 24px;
+            padding: 40px; max-width: 600px; width: 100%; text-align: center; margin: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.8); transform: translate3d(0, 30px, 0) scale(0.95); transition: transform 0.5s var(--smooth-ease);
+        }
+        .modal-wrap.active .modal-card { transform: translate3d(0, 0, 0) scale(1); }
+        
+        .mod-title { font-family: var(--font-luxury); font-size: 2.2rem; color: #FFF; margin-bottom: 5px; line-height: 1.2; }
+        .mod-subtitle { color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 25px; }
+        
+        /* Advanced Report Grids */
+        .mod-stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 15px; }
+        .stat-blk { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); padding: 20px 10px; border-radius: 12px; transition: transform 0.3s ease; }
+        .stat-blk.primary { background: linear-gradient(135deg, rgba(212,175,55,0.15), rgba(212,175,55,0.02)); border-color: var(--gold-rich); }
+        .stat-blk:hover { transform: translateY(-3px); border-color: rgba(212,175,55,0.4); }
+        .stat-blk span { display: block; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 8px; font-weight: 600; }
+        .stat-blk h3 { font-family: var(--font-luxury); font-size: 2rem; color: var(--gold-rich); line-height: 1; font-weight: 700; }
+        .stat-blk.primary h3 { text-shadow: 0 0 15px rgba(212,175,55,0.5); }
+
+        .mod-details-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 30px; }
+        .stat-detail { padding: 15px 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.05); background: rgba(0,0,0,0.4); }
+        .stat-detail span { display: block; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px; color: var(--text-muted); font-weight: 600; }
+        .stat-detail h4 { font-family: var(--font-ui); font-size: 1.6rem; line-height: 1; font-weight: 700; }
+        
+        .correct-stat h4 { color: #34D399; }
+        .wrong-stat h4 { color: #F87171; }
+        .left-stat h4 { color: #9CA3AF; }
+
+        .mod-desc { color: var(--text-main); font-size: 1rem; margin-bottom: 30px; font-weight: 500; line-height: 1.6; background: rgba(255,255,255,0.05); padding: 15px; border-radius: 8px;}
+
+        @media (max-width: 950px) {
+            .protocol-grid { grid-template-columns: 1fr; gap: 12px; }
+            .briefing-card { padding: 30px 20px; }
+            .control-dock { flex-direction: column; width: 95%; border-radius: 20px; padding: 15px; gap: 12px; }
+            .signature-block { border: none; padding: 10px 0; margin: 0; width: 100%; border-top: 1px solid rgba(255,255,255,0.1); border-bottom: 1px solid rgba(255,255,255,0.1); }
+            .tab-menu { width: 100%; display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 5px; }
+            .tab-btn { padding: 10px; font-size: 0.7rem; text-align: center; }
+            .report-btn { width: 100%; margin: 0; padding: 15px; }
+            header { flex-direction: column; gap: 25px; text-align: center; }
+            body { padding-bottom: 250px; }
+        }
+        @media (max-width: 600px) {
+            .mod-stats-grid, .mod-details-grid { grid-template-columns: 1fr; gap: 10px; }
+            .modal-card { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-canvas">
+        <div class="glow-orb orb-left"></div>
+        <div class="glow-orb orb-right"></div>
+    </div>
+
+    <div class="welcome-screen" id="welcome-overlay">
+        <div class="briefing-card">
+            <h1 class="briefing-title">Executive Briefing</h1>
+            <p class="briefing-subtitle">Official Assessment Guidelines</p>
+            
+            <div class="protocol-grid">
+                <div class="protocol-item">
+                    <div class="protocol-icon">⏱️</div>
+                    <div class="protocol-title">I. Live Chronometer</div>
+                    <div class="protocol-desc">Your evaluation is strictly timed. The clock engages only when you press commence.</div>
+                </div>
+                <div class="protocol-item">
+                    <div class="protocol-icon">🧠</div>
+                    <div class="protocol-title">II. Reasoning Engine</div>
+                    <div class="protocol-desc">Selecting any option dynamically deploys detailed grammatical analysis for immediate review.</div>
+                </div>
+                <div class="protocol-item">
+                    <div class="protocol-icon">📊</div>
+                    <div class="protocol-title">III. Evaluation Metrics</div>
+                    <div class="protocol-desc"><b>+2 Marks</b> for correct answers. <b>-1 Mark</b> penalty for incorrect answers. Unattempted questions yield 0.</div>
+                </div>
+                <div class="protocol-item">
+                    <div class="protocol-icon">📑</div>
+                    <div class="protocol-title">IV. Dynamic Navigation</div>
+                    <div class="protocol-desc">Utilize the Control Desk hovering at the bottom to transition smoothly between sections.</div>
+                </div>
+            </div>
+
+            <button class="start-btn" onclick="initiateAssessment()">Commence Assessment</button>
+        </div>
+    </div>
+
+    <header>
+        <div class="title-wrapper">
+            <h1>Masterclass</h1>
+            <p>Advanced English Grammar</p>
+        </div>
+        <div class="hud-container">
+            <div class="hud-box">
+                <small>Time Elapsed</small>
+                <div class="hud-val" id="timer-val">00:00</div>
+            </div>
+            <div class="hud-box">
+                <small>Attempted</small>
+                <div class="hud-val" id="score-val">0/100</div>
+            </div>
+        </div>
+    </header>
+
+    <main id="quiz-board"></main>
+
+    <div class="control-dock">
+        <div class="tab-menu">
+            <button class="tab-btn active" onclick="changeSection('A')">Sec A</button>
+            <button class="tab-btn" onclick="changeSection('B')">Sec B</button>
+            <button class="tab-btn" onclick="changeSection('C')">Sec C</button>
+            <button class="tab-btn" onclick="changeSection('D')">Sec D</button>
+        </div>
+        
+        <div class="signature-block">
+            <span class="sig-sub">Curated By</span>
+            <span class="sig-main">Abhisek Sir</span>
+        </div>
+        
+        <button class="report-btn" onclick="generateReport()">Generate Report</button>
+    </div>
+
+    <div class="modal-wrap" id="result-modal">
+        <div class="modal-card">
+            <div class="mod-title">Academic Report Card</div>
+            <div class="mod-subtitle">Official Performance Evaluation</div>
+            
+            <div class="mod-stats-grid">
+                <div class="stat-blk primary">
+                    <span>Total Marks</span>
+                    <h3 id="mod-marks-text">0</h3>
+                </div>
+                <div class="stat-blk">
+                    <span>Accuracy</span>
+                    <h3 id="mod-acc-text" style="color: #FFF;">0%</h3>
+                </div>
+                <div class="stat-blk">
+                    <span>Time Taken</span>
+                    <h3 id="mod-time-text" style="color: #FFF;">0m 0s</h3>
+                </div>
+            </div>
+
+            <div class="mod-details-grid">
+                <div class="stat-detail correct-stat">
+                    <span>Correct (+2)</span>
+                    <h4 id="mod-correct-text">0</h4>
+                </div>
+                <div class="stat-detail wrong-stat">
+                    <span>Wrong (-1)</span>
+                    <h4 id="mod-wrong-text">0</h4>
+                </div>
+                <div class="stat-detail left-stat">
+                    <span>Skipped (0)</span>
+                    <h4 id="mod-left-text">0</h4>
+                </div>
+            </div>
+
+            <div class="mod-desc" id="mod-msg-text">Analyzing your performance...</div>
+            <button class="report-btn" style="width: 100%; margin:0;" onclick="hideModal()">Review Assessment</button>
+            
+            <div style="margin-top: 25px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.1);">
+                <span class="sig-sub">Certified Evaluator</span>
+                <span class="sig-main" style="display:block; margin-top:5px; font-size:1.2rem;">Abhisek Sir</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let startTime;
+        let timerInterval;
+        let correctAnswersCount = 0;
+        let lockedAnswers = new Set(); 
+
+        function initiateAssessment() {
+            document.getElementById('welcome-overlay').classList.add('hidden');
+            document.body.classList.add('started');
+            loadSection('A');
+
+            startTime = Date.now();
+            timerInterval = setInterval(() => {
+                const diffInSeconds = Math.floor((Date.now() - startTime) / 1000);
+                const m = String(Math.floor(diffInSeconds / 60)).padStart(2, '0');
+                const s = String(diffInSeconds % 60).padStart(2, '0');
+                document.getElementById('timer-val').innerText = `${m}:${s}`;
+            }, 1000);
+        }
+
+        // === Updated 100 Questions Data ===
+        const database = {
+            "A": [
+                { q: "Which word is a noun in the sentence: 'The courageous firefighter rescued the cat.'?", opts: ["courageous", "rescued", "firefighter", "the"], ans: 2 },
+                { q: "Identify the noun: 'She plays beautiful music on her piano.'", opts: ["She", "plays", "beautiful", "piano"], ans: 3 },
+                { q: "Which of the following is a noun?", opts: ["Quickly", "Happiness", "Jumped", "Under"], ans: 1 },
+                { q: "Find the noun in the sentence: 'A large eagle soared above the clouds.'", opts: ["large", "eagle", "soared", "above"], ans: 1 },
+                { q: "Identify the noun: 'The ocean is exceptionally calm today.'", opts: ["ocean", "exceptionally", "calm", "today"], ans: 0 },
+                { q: "Identify the pronoun: 'They brought their own lunch to the park.'", opts: ["brought", "own", "park", "They"], ans: 3 },
+                { q: "Which word is a pronoun in the sentence: 'Can someone please help me?'", opts: ["Can", "someone", "please", "help"], ans: 1 },
+                { q: "Identify the pronoun: 'The book belongs to her.'", opts: ["book", "belongs", "to", "her"], ans: 3 },
+                { q: "Which of the following is a pronoun?", opts: ["Itself", "Running", "Table", "Beautiful"], ans: 0 },
+                { q: "Find the pronoun: 'We should start studying for the exams.'", opts: ["should", "We", "studying", "exams"], ans: 1 },
+                { q: "Identify the verb in the sentence: 'The dog barked loudly at the stranger.'", opts: ["dog", "loudly", "barked", "stranger"], ans: 2 },
+                { q: "Find the verb: 'She will write a letter to her grandmother.'", opts: ["She", "will write", "letter", "grandmother"], ans: 1 },
+                { q: "Which of the following words is a verb?", opts: ["Listen", "Silent", "Through", "Apple"], ans: 0 },
+                { q: "Identify the verb: 'The leaves fall from the trees in autumn.'", opts: ["leaves", "fall", "trees", "autumn"], ans: 1 },
+                { q: "Find the verb: 'He is a very talented musician.'", opts: ["He", "is", "very", "musician"], ans: 1 },
+                { q: "Identify the adjective: 'The tall building touched the sky.'", opts: ["tall", "building", "touched", "sky"], ans: 0 },
+                { q: "Which word is an adjective: 'She wore a shiny, golden necklace.'", opts: ["wore", "shiny", "necklace", "She"], ans: 1 },
+                { q: "Find the adjective: 'It was a terrifying experience for everyone.'", opts: ["was", "terrifying", "experience", "everyone"], ans: 1 },
+                { q: "Which of the following is an adjective?", opts: ["Quickly", "Fierce", "Walk", "Above"], ans: 1 },
+                { q: "Identify the adjective: 'He bought three delicious apples.'", opts: ["bought", "three", "delicious", "Both B and C"], ans: 3 },
+                { q: "Identify the adverb: 'The tortoise walked very slowly.'", opts: ["tortoise", "walked", "very", "Both C and D"], ans: 3 },
+                { q: "Which word is an adverb in the sentence: 'She sang beautifully during the concert.'", opts: ["She", "sang", "beautifully", "concert"], ans: 2 },
+                { q: "Find the adverb: 'I almost missed my morning train.'", opts: ["I", "almost", "missed", "train"], ans: 1 },
+                { q: "Which of the following is an adverb?", opts: ["Yesterday", "Happy", "Table", "Run"], ans: 0 },
+                { q: "Identify the adverb: 'He completely forgot about the meeting.'", opts: ["He", "completely", "forgot", "meeting"], ans: 1 },
+                { q: "Identify the preposition: 'The cat hid under the bed.'", opts: ["cat", "hid", "under", "bed"], ans: 2 },
+                { q: "Which word is a preposition: 'She walked across the wooden bridge.'", opts: ["walked", "across", "wooden", "bridge"], ans: 1 },
+                { q: "Find the preposition: 'The keys are in the drawer.'", opts: ["keys", "are", "in", "drawer"], ans: 2 },
+                { q: "Which of the following is a preposition?", opts: ["Between", "Wait", "And", "Quickly"], ans: 0 },
+                { q: "Identify the preposition: 'He sat beside his best friend.'", opts: ["He", "sat", "beside", "friend"], ans: 2 },
+                { q: "Identify the conjunction: 'I wanted to go, but it started raining.'", opts: ["wanted", "to", "but", "started"], ans: 2 },
+                { q: "Which word is a conjunction: 'Would you like tea or coffee?'", opts: ["Would", "like", "or", "coffee"], ans: 2 },
+                { q: "Find the conjunction: 'She studied hard because she wanted to pass.'", opts: ["studied", "hard", "because", "pass"], ans: 2 },
+                { q: "Which of the following is a conjunction?", opts: ["Although", "Through", "Tough", "Thought"], ans: 0 },
+                { q: "Identify the conjunction: 'Both Jack and Jill went up the hill.'", opts: ["Both", "and", "Both A and B", "went"], ans: 2 },
+                { q: "Identify the interjection: 'Ouch! That pan is extremely hot.'", opts: ["Ouch", "That", "extremely", "hot"], ans: 0 },
+                { q: "Which word is an interjection: 'Wow, what a beautiful painting!'", opts: ["Wow", "what", "beautiful", "painting"], ans: 0 },
+                { q: "Find the interjection: 'Oops, I dropped my pencil.'", opts: ["Oops", "I", "dropped", "pencil"], ans: 0 },
+                { q: "Which of the following is an interjection?", opts: ["Hurray", "Run", "Fast", "Under"], ans: 0 },
+                { q: "Identify the interjection: 'Alas! The treasure is lost forever.'", opts: ["Alas", "treasure", "lost", "forever"], ans: 0 }
+            ],
+            "B": [
+                { q: "What type of noun is 'Team' in the sentence: 'The team played exceptionally well.'?", opts: ["Proper Noun", "Abstract Noun", "Collective Noun", "Material Noun"], ans: 2 },
+                { q: "What type of noun is 'London'?", opts: ["Common Noun", "Proper Noun", "Abstract Noun", "Collective Noun"], ans: 1 },
+                { q: "Identify the abstract noun in the list:", opts: ["Teacher", "School", "Bravery", "Car"], ans: 2 },
+                { q: "Which sentence contains a material noun?", opts: ["The flock of sheep grazed.", "This ring is made of pure gold.", "He showed great courage.", "Paris is a beautiful city."], ans: 1 },
+                { q: "Identify the preposition in the sentence: 'She walked through the dark forest.'", opts: ["She", "walked", "through", "dark"], ans: 2 },
+                { q: "Identify the conjunction: 'I will go to the market if it stops raining.'", opts: ["will", "to", "if", "raining"], ans: 2 },
+                { q: "Identify the interjection: 'Phew, that was a close call!'", opts: ["Phew", "that", "close", "call"], ans: 0 },
+                { q: "Identify the adjective: 'The rusty gate creaked loudly.'", opts: ["rusty", "gate", "creaked", "loudly"], ans: 0 },
+                { q: "Identify the adverb: 'He rarely eats fast food.'", opts: ["He", "rarely", "eats", "food"], ans: 1 },
+                { q: "Identify the verb: 'The majestic eagle swooped down.'", opts: ["majestic", "eagle", "swooped", "down"], ans: 2 },
+                { q: "Which word acts as a noun in this sentence: 'Their courage inspired everyone.'", opts: ["Their", "courage", "inspired", "everyone"], ans: 1 },
+                { q: "Identify the pronoun: 'The car that we bought is blue.'", opts: ["car", "that", "we", "blue"], ans: 2 },
+                { q: "Identify the adjective: 'She wore a velvet dress to the gala.'", opts: ["She", "velvet", "dress", "gala"], ans: 1 },
+                { q: "Identify the adverb: 'The choir sang harmoniously.'", opts: ["The", "choir", "sang", "harmoniously"], ans: 3 },
+                { q: "Identify the preposition: 'The treasure is buried beneath the sand.'", opts: ["treasure", "buried", "beneath", "sand"], ans: 2 },
+                { q: "Identify the conjunction: 'You can have tea or coffee.'", opts: ["can", "have", "or", "coffee"], ans: 2 },
+                { q: "Identify the interjection: 'Hooray! We won the championship.'", opts: ["Hooray", "We", "won", "championship"], ans: 0 },
+                { q: "Identify the verb: 'The students listened attentively to the lecture.'", opts: ["students", "listened", "attentively", "lecture"], ans: 1 },
+                { q: "Which of the following is a noun?", opts: ["Sing", "Beautifully", "Knowledge", "Under"], ans: 2 },
+                { q: "Which of the following is an adjective?", opts: ["Bright", "Run", "Soon", "With"], ans: 0 }
+            ],
+            "C": [
+                { q: "What type of sentence is this: 'The earth revolves around the sun.'", opts: ["Declarative", "Interrogative", "Imperative", "Exclamatory"], ans: 0 },
+                { q: "What type of sentence is this: 'Can you please open the window?'", opts: ["Declarative", "Interrogative", "Imperative", "Exclamatory"], ans: 1 },
+                { q: "What type of sentence is this: 'Stop talking and listen to me!'", opts: ["Declarative", "Interrogative", "Imperative", "Exclamatory"], ans: 2 },
+                { q: "What type of sentence is this: 'What a magnificent view this is!'", opts: ["Declarative", "Interrogative", "Imperative", "Exclamatory"], ans: 3 },
+                { q: "Identify the imperative sentence:", opts: ["I love eating pizza.", "Are you coming with us?", "Please pass the salt.", "How beautiful the sunset is!"], ans: 2 },
+                { q: "Identify the declarative sentence:", opts: ["Where is the nearest bank?", "The library closes at 5 PM.", "Do your homework now.", "What a tragedy!"], ans: 1 },
+                { q: "Identify the interrogative sentence:", opts: ["She is a wonderful singer.", "Close the door.", "Did you finish the project?", "I am so happy!"], ans: 2 },
+                { q: "Identify the exclamatory sentence:", opts: ["The train is late.", "Don't run in the halls.", "How dare you speak to me like that!", "When is your birthday?"], ans: 2 },
+                { q: "What type of sentence gives a command or makes a request?", opts: ["Declarative", "Imperative", "Interrogative", "Exclamatory"], ans: 1 },
+                { q: "What type of sentence expresses strong emotion or surprise?", opts: ["Declarative", "Imperative", "Interrogative", "Exclamatory"], ans: 3 },
+                { q: "What punctuation mark usually ends an interrogative sentence?", opts: ["Period (.)", "Comma (,)", "Question Mark (?)", "Exclamation Mark (!)"], ans: 2 },
+                { q: "What punctuation mark usually ends a declarative sentence?", opts: ["Period (.)", "Question Mark (?)", "Exclamation Mark (!)", "Semicolon (;)"], ans: 0 },
+                { q: "'Do not touch the wet paint.' is an example of:", opts: ["A declarative sentence", "An interrogative sentence", "An imperative sentence", "An exclamatory sentence"], ans: 2 },
+                { q: "'I wonder if it will rain tomorrow.' is an example of:", opts: ["A declarative sentence", "An interrogative sentence", "An imperative sentence", "An exclamatory sentence"], ans: 0 },
+                { q: "'Watch out for that car!' is an example of:", opts: ["A declarative sentence", "An interrogative sentence", "An imperative sentence", "An exclamatory sentence"], ans: 3 },
+                { q: "Change to an interrogative sentence: 'You are going to the mall.'", opts: ["Go to the mall.", "Are you going to the mall?", "You are going to the mall!", "To the mall you go."], ans: 1 },
+                { q: "Change to an imperative sentence: 'You should clean your room.'", opts: ["Clean your room.", "Did you clean your room?", "Your room is clean.", "How clean your room is!"], ans: 0 },
+                { q: "Change to an exclamatory sentence: 'It is a very hot day.'", opts: ["Is it a hot day?", "It is a hot day.", "What a hot day it is!", "Make the day hot."], ans: 2 },
+                { q: "Which sentence states a fact or opinion?", opts: ["Declarative", "Imperative", "Interrogative", "Exclamatory"], ans: 0 },
+                { q: "'Let's go for a walk in the park.' What type of sentence is this?", opts: ["Declarative", "Imperative", "Interrogative", "Exclamatory"], ans: 1 }
+            ],
+            "D": [
+                { q: "Identify the complete subject in the sentence: 'The small, playful kitten chased the ball of yarn.'", opts: ["chased the ball of yarn", "The small, playful kitten", "kitten chased", "the ball of yarn"], ans: 1 },
+                { q: "Identify the complete predicate in the sentence: 'My best friend moved to a different city.'", opts: ["My best friend", "moved to a", "moved to a different city", "a different city"], ans: 2 },
+                { q: "Identify the complete subject in the sentence: 'A massive swarm of bees buzzed angrily around the hive.'", opts: ["A massive swarm of bees", "buzzed angrily", "around the hive", "bees buzzed"], ans: 0 },
+                { q: "Identify the complete predicate in the sentence: 'The heavy rain flooded the downtown streets.'", opts: ["The heavy rain", "flooded the downtown streets", "flooded", "the downtown streets"], ans: 1 },
+                { q: "Identify the complete subject: 'Under the old oak tree sat a wise owl.'", opts: ["Under the old oak tree", "sat", "a wise owl", "oak tree"], ans: 2 },
+                { q: "Identify the complete predicate: 'Over the mountain flew a giant eagle.'", opts: ["Over the mountain", "flew a giant eagle", "Over the mountain flew", "a giant eagle"], ans: 1 },
+                { q: "What is the implied complete subject in the sentence: 'Close the door quietly.'?", opts: ["the door", "quietly", "Close", "You (implied)"], ans: 3 },
+                { q: "Identify the complete subject: 'All the students in the class passed the exam.'", opts: ["All the students", "All the students in the class", "passed the exam", "in the class"], ans: 1 },
+                { q: "Identify the complete predicate: 'The bright morning sun shone through the window.'", opts: ["The bright morning sun", "shone", "shone through the window", "through the window"], ans: 2 },
+                { q: "Identify the complete subject in the sentence: 'The extremely tall man with the black hat walked swiftly away.'", opts: ["man with the black hat", "The extremely tall man with the black hat", "walked swiftly away", "The extremely tall man"], ans: 1 },
+                { q: "Identify the complete predicate in the sentence: 'The delicious, multi-layered chocolate cake was eaten within minutes.'", opts: ["The delicious chocolate cake", "was eaten", "was eaten within minutes", "chocolate cake was eaten"], ans: 2 },
+                { q: "Identify the complete subject: 'Here comes the yellow school bus.'", opts: ["Here", "comes", "the yellow school bus", "school"], ans: 2 },
+                { q: "Identify the complete subject: 'There are many new books on the shelf.'", opts: ["There", "are", "many new books", "shelf"], ans: 2 },
+                { q: "Identify the complete subject: 'Running every morning is good for your health.'", opts: ["Running every morning", "is good", "your health", "good"], ans: 0 },
+                { q: "Identify the complete predicate: 'My brother and I are going to the cinema.'", opts: ["My brother and I", "are going", "to the cinema", "are going to the cinema"], ans: 3 },
+                { q: "Identify the complete subject: 'The old, rusty bicycle sat in the garage for years.'", opts: ["The old, rusty bicycle", "bicycle sat", "sat in the garage", "in the garage for years"], ans: 0 },
+                { q: "Identify the complete subject in the sentence: 'A large, enthusiastic group of tourists visited the historical museum.'", opts: ["tourists visited", "A large, enthusiastic group of tourists", "group of tourists", "visited the historical museum"], ans: 1 },
+                { q: "What is the implied complete subject in: 'Please hand me that pencil.'?", opts: ["pencil", "me", "You (implied)", "Please"], ans: 2 },
+                { q: "Identify the complete subject in this question: 'Are the children playing outside?'", opts: ["Are", "the children", "playing", "outside"], ans: 1 },
+                { q: "Identify the complete predicate in the sentence: 'The pack of wild wolves howled loudly at the full moon.'", opts: ["The pack of wild wolves", "howled loudly", "howled loudly at the full moon", "wolves howled"], ans: 2 }
+            ]
+        };
+
+        const secBanners = {
+            "A": "Part I: Parts of Speech",
+            "B": "Part II: Identification Deep Dive",
+            "C": "Part III: Sentence Typology",
+            "D": "Part IV: Complete Subjects & Predicates"
+        };
+
+        function generateLogic(query, correctText) {
+            const q = query.toLowerCase();
+            if (q.includes('noun')) return `Nouns identify a person, place, thing, or concept. <em>"${correctText}"</em> functions as the definitive noun in this clause.`;
+            if (q.includes('pronoun')) return `Pronouns act as substitutions for nouns to maintain fluid prose. <em>"${correctText}"</em> flawlessly executes this replacement.`;
+            if (q.includes('adverb')) return `Adverbs dynamically modify verbs, adjectives, or other adverbs. <em>"${correctText}"</em> applies this specific modification.`;
+            if (q.includes('adjective')) return `Adjectives deliver qualitative descriptions to nouns. <em>"${correctText}"</em> provides this essential descriptive layer.`;
+            if (q.includes('verb')) return `Verbs dictate the primary action, event, or state of being. <em>"${correctText}"</em> represents the operational core here.`;
+            if (q.includes('preposition')) return `Prepositions establish intricate spatial, temporal, or logical connections. <em>"${correctText}"</em> serves as that exact bridge.`;
+            if (q.includes('conjunction')) return `Conjunctions securely link independent clauses or items together. <em>"${correctText}"</em> acts as the connecting element.`;
+            if (q.includes('interjection')) return `Interjections convey a sudden burst of emotion. <em>"${correctText}"</em> serves this specific expressive function.`;
+            
+            if (q.includes('declarative') || correctText === 'Declarative') return `Declarative statements assert objective facts or opinions, concluding definitively with a period.`;
+            if (q.includes('interrogative') || correctText === 'Interrogative') return `Interrogative phrasing is explicitly designed to solicit information, marked by a question mark.`;
+            if (q.includes('imperative') || correctText === 'Imperative') return `Imperative sentences issue direct commands. The operational subject ("You") remains universally implied.`;
+            if (q.includes('exclamatory') || correctText === 'Exclamatory') return `Exclamatory syntax conveys heightened emotional velocity, punctuated by an exclamation mark.`;
+            
+            if (q.includes('subject')) return `The <b>complete subject</b> designates the specific entity enacting the verb, including all its modifiers. <em>"${correctText}"</em> acts as this primary agent block.`;
+            if (q.includes('predicate')) return `The <b>complete predicate</b> houses the verb and entirely elaborates on the subject's condition or action. <em>"${correctText}"</em> perfectly encompasses this.`;
+
+            return `<em>"${correctText}"</em> is the syntactically absolute choice according to formal grammar rules.`;
+        }
+
+        function loadSection(key) {
+            const board = document.getElementById('quiz-board');
+            board.innerHTML = `<h2 class="section-banner">${secBanners[key]}</h2>`;
+            
+            let offset = key === 'A' ? 1 : key === 'B' ? 41 : key === 'C' ? 61 : 81;
+
+            database[key].forEach((item, index) => {
+                const globalQNum = offset + index;
+                const card = document.createElement('div');
+                card.className = 'q-card';
+                card.style.animationDelay = `${index * 0.08}s`;
+                
+                let optBuilder = '';
+                const answerText = item.opts[item.ans];
+                const logic = generateLogic(item.q, answerText);
+
+                item.opts.forEach((opt, optIndex) => {
+                    const isRight = (optIndex === item.ans);
+                    let feedback = isRight 
+                        ? `<strong>Magnificent.</strong> You have correctly identified "${opt}".<br><br><strong>Grammar Protocol:</strong> ${logic}`
+                        : `<strong>Incorrect.</strong> You selected "${opt}". The absolute answer is <strong>"${answerText}"</strong>.<br><br><strong>Grammar Protocol:</strong> ${logic}`;
+                    
+                    optBuilder += `
+                        <div class="opt-btn" onclick="handleChoice(this, ${globalQNum}, ${isRight})">
+                            <div class="opt-content">
+                                <span><strong>${String.fromCharCode(65 + optIndex)}.</strong> ${opt}</span>
+                            </div>
+                            <div class="logic-panel">${feedback}</div>
+                        </div>
+                    `;
+                });
+
+                card.innerHTML = `
+                    <div class="q-badge">Question ${globalQNum} / 100</div>
+                    <div class="q-text">${item.q}</div>
+                    <div class="options-container">${optBuilder}</div>
+                `;
+                board.appendChild(card);
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function handleChoice(element, qNum, isRight) {
+            const peers = element.parentElement.querySelectorAll('.opt-btn');
+            peers.forEach(p => p.classList.remove('active'));
+            element.classList.add('active');
+
+            if (!element.classList.contains('correct') && !element.classList.contains('wrong')) {
+                if (isRight) {
+                    element.classList.add('correct');
+                    if (!lockedAnswers.has(qNum)) {
+                        correctAnswersCount++;
+                    }
+                } else {
+                    element.classList.add('wrong');
+                }
+                
+                // Track attempt and update HUD
+                if(!lockedAnswers.has(qNum)) {
+                    lockedAnswers.add(qNum);
+                    document.getElementById('score-val').innerText = `${lockedAnswers.size}/100`;
+                }
+            }
+        }
+
+        window.changeSection = function(key) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            loadSection(key);
+        };
+
+        window.generateReport = function() {
+            clearInterval(timerInterval); 
+            
+            // Calculate Time
+            const totalSeconds = Math.floor((Date.now() - startTime) / 1000);
+            const m = Math.floor(totalSeconds / 60);
+            const s = totalSeconds % 60;
+            
+            // Calculate Official Metrics
+            const totalQuestions = 100;
+            const attempted = lockedAnswers.size;
+            const correct = correctAnswersCount;
+            const wrong = attempted - correct;
+            const left = totalQuestions - attempted;
+            
+            // Marking Scheme: Correct = +2, Wrong = -1, Left = 0
+            const maxMarks = totalQuestions * 2;
+            const obtainedMarks = (correct * 2) - (wrong * 1);
+            
+            // Accuracy Calculation
+            let accuracy = attempted === 0 ? 0 : Math.round((correct / attempted) * 100);
+            
+            // Populate Modal Grid
+            document.getElementById('mod-marks-text').innerText = `${obtainedMarks}/${maxMarks}`;
+            document.getElementById('mod-acc-text').innerText = `${accuracy}%`;
+            document.getElementById('mod-time-text').innerText = `${m}m ${s}s`;
+            
+            document.getElementById('mod-correct-text').innerText = correct;
+            document.getElementById('mod-wrong-text').innerText = wrong;
+            document.getElementById('mod-left-text').innerText = left;
+            
+            // Generate Message based on Marks
+            const msgBox = document.getElementById('mod-msg-text');
+            if (obtainedMarks >= 180) msgBox.innerText = "Masterclass Tier. Your command of English grammar is absolutely spectacular.";
+            else if (obtainedMarks >= 140) msgBox.innerText = "Exceptional. You demonstrate a highly sophisticated understanding of grammatical structure.";
+            else if (obtainedMarks >= 80) msgBox.innerText = "Strong Competence. Leverage the logic protocols provided to sharpen your edge.";
+            else msgBox.innerText = "Fundamental Review Needed. Negative marking impacted your score. Carefully study the reasoning engine to achieve mastery.";
+            
+            document.getElementById('result-modal').classList.add('active');
+        };
+
+        window.hideModal = function() {
+            document.getElementById('result-modal').classList.remove('active');
+            
+            // Resume clock tracking
+            startTime = Date.now() - (parseInt(document.getElementById('mod-time-text').innerText.split('m')[0]) * 60000 + parseInt(document.getElementById('mod-time-text').innerText.split(' ')[1].replace('s','')) * 1000);
+            timerInterval = setInterval(() => {
+                const diffInSeconds = Math.floor((Date.now() - startTime) / 1000);
+                const m = String(Math.floor(diffInSeconds / 60)).padStart(2, '0');
+                const s = String(diffInSeconds % 60).padStart(2, '0');
+                document.getElementById('timer-val').innerText = `${m}:${s}`;
+            }, 1000);
+        };
+    </script>
+</body>
+</html>
