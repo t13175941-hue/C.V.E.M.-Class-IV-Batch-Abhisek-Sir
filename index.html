@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Class 4 English Grammar Masterclass | Abhisek Sir</title>
+    <title>Singular & Plural Nouns Masterclass | Abhisek Sir</title>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         /* === 60-30-10 Color Scheme: Midnight Blue, Lighter Blue, Vibrant Cyan === */
@@ -310,7 +310,7 @@
 
     <div class="welcome-screen" id="welcome-overlay">
         <div class="briefing-card">
-            <h1 class="briefing-title">Class 4 Assessment</h1>
+            <h1 class="briefing-title">Singular & Plural Nouns</h1>
             <p class="briefing-subtitle">English Grammar Masterclass</p>
             
             <div class="protocol-grid">
@@ -342,8 +342,8 @@
 
     <header>
         <div class="title-wrapper">
-            <h1>English Grammar</h1>
-            <p>Class 4 Practice Board</p>
+            <h1>Singular & Plural Nouns</h1>
+            <p>30 Questions Practice Board</p>
         </div>
         <div class="hud-container">
             <div class="hud-box">
@@ -352,7 +352,7 @@
             </div>
             <div class="hud-box">
                 <small>Attempted</small>
-                <div class="hud-val" id="score-val">0/50</div>
+                <div class="hud-val" id="score-val">0/30</div>
             </div>
         </div>
     </header>
@@ -377,7 +377,7 @@
     <div class="modal-wrap" id="result-modal">
         <div class="modal-card">
             <div class="mod-title">Academic Report Card</div>
-            <div class="mod-subtitle">Official English Evaluation</div>
+            <div class="mod-subtitle">Official Noun Evaluation</div>
             
             <div class="mod-stats-grid">
                 <div class="stat-blk primary">
@@ -425,570 +425,350 @@
         let correctAnswersCount = 0;
         let lockedAnswers = new Set(); 
 
-        // === 50 Class 4 English Grammar Questions Dataset ===
+        // === 30 Singular & Plural Nouns Questions Dataset ===
         const database = {
             "A": [
                 {
-                    q: "Identify whether the following group of words is a Sentence or a Phrase: <br><em>'in the early morning'</em>",
-                    opts: ["Phrase", "Sentence", "Paragraph", "Question"],
-                    ans: 0,
+                    q: "What is the plural form of <em>'child'</em>?",
+                    opts: ["Childs", "Childes", "Children", "Childrens"],
+                    ans: 2,
                     explanations: [
-                        "Correct! 'in the early morning' lacks a subject and a verb and does not express a complete thought.",
-                        "Incorrect. A sentence must have a subject and predicate to make complete sense.",
-                        "Incorrect. A paragraph is a series of sentences.",
-                        "Incorrect. A question asks something and ends with a question mark."
+                        "Incorrect. 'Childs' is not a valid plural form in standard English.",
+                        "Incorrect. Adding '-es' to 'child' is grammatically incorrect.",
+                        "Correct! 'Child' is an irregular noun that takes the '-ren' suffix to become 'children'.",
+                        "Incorrect. 'Children' is already plural, so adding an '-s' is redundant."
                     ]
                 },
                 {
-                    q: "Which of the following is a COMPLETE sentence?",
-                    opts: ["The bright red apple fell from the tree.", "Under the wooden table.", "Eating chocolate ice cream.", "A very fast car."],
+                    q: "Choose the correct plural form of <em>'tooth'</em>.",
+                    opts: ["Teeth", "Tooths", "Toothes", "Teeths"],
                     ans: 0,
                     explanations: [
-                        "Correct! It contains a subject ('The bright red apple') and a verb/predicate ('fell from the tree').",
-                        "Incorrect. This is a prepositional phrase without a subject or verb action.",
-                        "Incorrect. This is a participle phrase; it lacks a subject performing the action.",
-                        "Incorrect. This is a noun phrase without a verb action."
+                        "Correct! 'Tooth' forms its plural through an internal vowel change ('oo' to 'ee').",
+                        "Incorrect. 'Tooth' does not take an '-s' suffix for its plural.",
+                        "Incorrect. 'Toothes' is grammatically incorrect.",
+                        "Incorrect. 'Teeth' is already plural; adding '-s' is incorrect."
                     ]
                 },
                 {
-                    q: "Identify whether the group of words is a Sentence or a Phrase: <br><em>'The sun shines brightly in the sky.'</em>",
-                    opts: ["Sentence", "Phrase", "Incomplete thought", "Title"],
-                    ans: 0,
+                    q: "What is the plural form of <em>'cactus'</em>?",
+                    opts: ["Cactii", "Cactuses", "Cacti", "Both B and C"],
+                    ans: 3,
                     explanations: [
-                        "Correct! It expresses a complete thought with a subject ('The sun') and predicate ('shines brightly in the sky').",
-                        "Incorrect. It has both a subject and verb, so it is a full sentence.",
-                        "Incorrect. The thought is fully expressed.",
-                        "Incorrect. While it could be a statement, it is grammatically a complete sentence."
+                        "Incorrect. 'Cactii' is misspelled with an extra 'i'.",
+                        "Partially correct, but 'Cacti' is also widely accepted.",
+                        "Partially correct, but 'Cactuses' is also widely accepted.",
+                        "Correct! Both the traditional Latin plural 'cacti' and anglicized 'cactuses' are accepted."
                     ]
                 },
                 {
-                    q: "Which group of words is ONLY a phrase?",
-                    opts: ["over the high wall", "Birds fly high.", "She likes milk.", "Dogs bark at night."],
-                    ans: 0,
+                    q: "What is the correct plural form of <em>'leaf'</em>?",
+                    opts: ["Leafes", "Leafs", "Leavs", "Leaves"],
+                    ans: 3,
                     explanations: [
-                        "Correct! 'over the high wall' has no subject or action verb.",
-                        "Incorrect. 'Birds fly high' is a complete sentence.",
-                        "Incorrect. 'She likes milk' is a complete sentence.",
-                        "Incorrect. 'Dogs bark at night' is a complete sentence."
+                        "Incorrect. 'Leafes' is misspelled.",
+                        "Incorrect. 'Leafs' is only used in specialized proper names (e.g., Toronto Maple Leafs).",
+                        "Incorrect. 'Leavs' is misspelled.",
+                        "Correct! For most nouns ending in '-f', drop the '-f' and add '-ves'."
                     ]
                 },
                 {
-                    q: "A phrase is a group of words that:",
-                    opts: ["Does not make complete sense on its own", "Expresses a complete thought", "Always ends with an exclamation mark", "Must contain a subject and a verb"],
-                    ans: 0,
+                    q: "What is the plural form of <em>'mouse'</em>?",
+                    opts: ["Mices", "Mice", "Mouses", "Meese"],
+                    ans: 1,
                     explanations: [
-                        "Correct! Phrases lack a subject-verb pair and cannot stand alone as complete thoughts.",
-                        "Incorrect. A sentence expresses a complete thought.",
-                        "Incorrect. Phrases do not require exclamation marks.",
-                        "Incorrect. A group with a subject and verb is a clause or sentence."
+                        "Incorrect. 'Mice' is already plural; adding '-s' is incorrect.",
+                        "Correct! 'Mouse' is an irregular noun that changes to 'mice' in plural.",
+                        "Incorrect. 'Mouses' is reserved for computer devices, while 'mice' is standard for animals.",
+                        "Incorrect. 'Meese' is a humorous pseudo-plural and not real English."
                     ]
                 },
                 {
-                    q: "Select the sentence among the options:",
-                    opts: ["My dog loves to play fetch.", "With my best friends", "Dancing in the rain", "On top of the hill"],
-                    ans: 0,
+                    q: "What is the plural form of <em>'person'</em>?",
+                    opts: ["Peoples", "Persones", "People", "Persons"],
+                    ans: 2,
                     explanations: [
-                        "Correct! It forms a complete sentence with subject and action.",
-                        "Incorrect. This is a prepositional phrase.",
-                        "Incorrect. This is a participial phrase lacking a subject.",
-                        "Incorrect. This is a prepositional phrase."
+                        "Incorrect. 'Peoples' refers to distinct ethnic/national groups, not standard individual persons.",
+                        "Incorrect. 'Persones' is incorrect.",
+                        "Correct! 'People' is the standard irregular plural form of 'person'.",
+                        "Incorrect. 'Persons' is strictly formal/legal terminology."
                     ]
                 },
                 {
-                    q: "<em>'under the warm blanket'</em> is a:",
-                    opts: ["Phrase", "Sentence", "Question", "Command"],
-                    ans: 0,
+                    q: "What is the correct plural form of <em>'crisis'</em>?",
+                    opts: ["Crisises", "Crises", "Crisi", "Crisess"],
+                    ans: 1,
                     explanations: [
-                        "Correct! It lacks a verb and subject, making it a phrase.",
-                        "Incorrect. It does not state a complete idea.",
-                        "Incorrect. It does not ask a question.",
-                        "Incorrect. It gives no instruction or command."
+                        "Incorrect. Nouns ending in '-is' change to '-es', not '-ises'.",
+                        "Correct! Loanwords of Greek origin ending in '-is' change to '-es' in plural (crisis -> crises).",
+                        "Incorrect. 'Crisi' is incomplete.",
+                        "Incorrect. 'Crisess' is misspelled."
                     ]
                 },
                 {
-                    q: "Which option turns the phrase <em>'in the garden'</em> into a complete sentence?",
-                    opts: ["The children are playing in the garden.", "In the big green garden.", "Beautiful red roses in the garden.", "In the garden near the gate."],
-                    ans: 0,
+                    q: "What is the plural form of <em>'sheep'</em>?",
+                    opts: ["Sheepes", "Ships", "Sheeps", "Sheep"],
+                    ans: 3,
                     explanations: [
-                        "Correct! Adding 'The children are playing' supplies the missing subject and verb.",
-                        "Incorrect. This remains an extended phrase.",
-                        "Incorrect. This lacks a main verb action.",
-                        "Incorrect. This is just a longer phrase."
+                        "Incorrect. 'Sheep' does not change its spelling in the plural.",
+                        "Incorrect. 'Ships' refers to large ocean vessels.",
+                        "Incorrect. Adding '-s' to 'sheep' is ungrammatical.",
+                        "Correct! 'Sheep' is an uninflected plural whose singular and plural forms are identical."
                     ]
                 },
                 {
-                    q: "Why is <em>'playing with a blue ball'</em> NOT a complete sentence?",
-                    opts: ["It does not tell us WHO is playing (it lacks a subject)", "It lacks a punctuation mark at the end", "It has too many words", "It contains an action word"],
+                    q: "Choose the correct plural form of <em>'photo'</em>.",
+                    opts: ["Photos", "Photoes", "Photoi", "Photoess"],
                     ans: 0,
                     explanations: [
-                        "Correct! Without a subject (e.g., 'The boy is playing...'), it is incomplete.",
-                        "Incorrect. Adding a period alone wouldn't fix the missing subject.",
-                        "Incorrect. Word count does not determine sentence completeness.",
-                        "Incorrect. Sentences need action words, but they also need a subject."
+                        "Correct! Abbreviated words ending in '-o' (photo, piano) simply add '-s'.",
+                        "Incorrect. 'Photoes' is incorrect because 'photo' is a shortened form of 'photograph'.",
+                        "Incorrect. 'Photoi' is ungrammatical.",
+                        "Incorrect. 'Photoess' is ungrammatical."
                     ]
                 },
                 {
-                    q: "Identify the PHRASE hidden inside this sentence: <br><em>'The clever fox jumped over the fence.'</em>",
-                    opts: ["over the fence", "The clever fox jumped", "jumped over the fence", "The clever fox jumped over"],
-                    ans: 0,
+                    q: "What is the plural form of <em>'analysis'</em>?",
+                    opts: ["Analysises", "Analyses", "Analysi", "Analysis"],
+                    ans: 1,
                     explanations: [
-                        "Correct! 'over the fence' is a prepositional phrase.",
-                        "Incorrect. 'The clever fox jumped' forms a main clause.",
-                        "Incorrect. This contains the main verb and object.",
-                        "Incorrect. This is an incomplete fragment."
-                    ]
-                },
-                {
-                    q: "Which of the following forms a COMPLETE sentence?",
-                    opts: ["The old clock on the wall stopped ticking.", "Because it was raining outside heavily", "Running as fast as possible to catch the bus", "Behind the giant oak tree in our backyard"],
-                    ans: 0,
-                    explanations: [
-                        "Correct! It contains a subject ('The old clock') and a verb ('stopped ticking').",
-                        "Incorrect. This is a dependent clause starting with 'Because'.",
-                        "Incorrect. This is a participle phrase missing a subject.",
-                        "Incorrect. This is a positional phrase."
-                    ]
-                },
-                {
-                    q: "Read the words: <em>'baked a chocolate cake.'</em> What is missing to make this a sentence?",
-                    opts: ["A subject", "A verb", "An adjective", "An object"],
-                    ans: 0,
-                    explanations: [
-                        "Correct! We need to know who baked it (e.g., 'Mom baked...').",
-                        "Incorrect. 'baked' is already the verb.",
-                        "Incorrect. 'chocolate' works as an adjective.",
-                        "Incorrect. 'cake' is the object."
-                    ]
-                },
-                {
-                    q: "Choose the option that correctly combines these into a single complete sentence: <br>Words: <em>[my little sister / loves / stories / listening to]</em>",
-                    opts: ["My little sister loves listening to stories.", "Listening to stories my little sister loves.", "Loves listening to stories my little sister.", "My little sister stories loves listening to."],
-                    ans: 0,
-                    explanations: [
-                        "Correct! This maintains natural Subject + Verb + Object word order.",
-                        "Incorrect. Word order is jumbled and non-standard.",
-                        "Incorrect. Word order starts awkwardly with the verb.",
-                        "Incorrect. Grammatically incorrect order."
-                    ]
-                },
-                {
-                    q: "Which group of words contains BOTH a complete sentence AND a phrase?",
-                    opts: ["The cat slept. On the soft mat.", "Under the bed. In the box.", "Pretty blue dress. Red shoes.", "Jumped high. Ran fast."],
-                    ans: 0,
-                    explanations: [
-                        "Correct! 'The cat slept' is a sentence; 'On the soft mat' is a phrase.",
-                        "Incorrect. Both items are phrases.",
-                        "Incorrect. Both items are noun phrases.",
-                        "Incorrect. Both items are verb fragments."
-                    ]
-                },
-                {
-                    q: "Identify the statement that is TRUE:",
-                    opts: ["A sentence makes complete sense by itself.", "Every phrase must start with a capital letter and end with a full stop.", "A phrase always has a subject and a predicate.", "A sentence cannot contain phrases."],
-                    ans: 0,
-                    explanations: [
-                        "Correct! By definition, a sentence expresses a complete, standalone thought.",
-                        "Incorrect. Phrases embedded in sentences do not take individual periods.",
-                        "Incorrect. Phrases specifically lack complete subject-predicate pairs.",
-                        "Incorrect. Most sentences contain one or more phrases."
+                        "Incorrect. Nouns ending in '-is' change to '-es'.",
+                        "Correct! Greek loanwords ending in '-is' replace '-is' with '-es' (analysis -> analyses).",
+                        "Incorrect. 'Analysi' is incorrect.",
+                        "Incorrect. 'Analysis' is the singular form."
                     ]
                 }
             ],
             "B": [
                 {
-                    q: "In the sentence <em>'The little boy lost his toy,'</em> what is the SUBJECT?",
-                    opts: ["The little boy", "lost his toy", "lost", "his toy"],
-                    ans: 0,
+                    q: "Choose the correct plural form of <em>'hero'</em>.",
+                    opts: ["Heros", "Herois", "Heroes", "Heroes'"],
+                    ans: 2,
                     explanations: [
-                        "Correct! 'The little boy' is who the sentence is about.",
-                        "Incorrect. 'lost his toy' is the predicate.",
-                        "Incorrect. 'lost' is the verb.",
-                        "Incorrect. 'his toy' is the direct object."
+                        "Incorrect. 'Hero' ends in a consonant + 'o', requiring '-es'.",
+                        "Incorrect. 'Herois' is ungrammatical.",
+                        "Correct! Most regular nouns ending in a consonant + 'o' add '-es' (hero -> heroes).",
+                        "Incorrect. 'Heroes'' is a possessive plural, not simple plural."
                     ]
                 },
                 {
-                    q: "What is the PREDICATE in the sentence: <em>'My mother bakes tasty cookies'</em>?",
-                    opts: ["bakes tasty cookies", "My mother", "tasty cookies", "My mother bakes"],
+                    q: "What is the plural form of <em>'knife'</em>?",
+                    opts: ["Knives", "Knifes", "Knifess", "Knive"],
                     ans: 0,
                     explanations: [
-                        "Correct! The predicate tells us what the subject does ('bakes tasty cookies').",
-                        "Incorrect. 'My mother' is the subject.",
-                        "Incorrect. 'tasty cookies' is the object.",
-                        "Incorrect. This leaves out the object."
+                        "Correct! Nouns ending in '-fe' drop '-fe' and add '-ves' (knife -> knives).",
+                        "Incorrect. Nouns ending in '-fe' change to '-ves'.",
+                        "Incorrect. 'Knifess' is misspelled.",
+                        "Incorrect. 'Knive' is an incomplete form."
                     ]
                 },
                 {
-                    q: "The subject of a sentence usually tells us:",
-                    opts: ["Who or what the sentence is about", "What action is being done", "Where the action takes place", "When the event happened"],
-                    ans: 0,
+                    q: "What is the plural form of <em>'datum'</em>?",
+                    opts: ["Datums", "Datas", "Datumes", "Data"],
+                    ans: 3,
                     explanations: [
-                        "Correct! The subject identifies the main person, place, or thing.",
-                        "Incorrect. The verb/predicate tells what action is done.",
-                        "Incorrect. Adverbs/prepositions indicate location.",
-                        "Incorrect. Adverbs indicate timing."
+                        "Incorrect. In formal English, Latin '-um' endings change to '-a'.",
+                        "Incorrect. 'Data' is already plural; adding '-s' is redundant.",
+                        "Incorrect. 'Datumes' is ungrammatical.",
+                        "Correct! 'Datum' is singular, and 'data' is its original Latin plural form."
                     ]
                 },
                 {
-                    q: "Identify the subject in: <em>'The yellow ducks swim in the pond.'</em>",
-                    opts: ["The yellow ducks", "swim in the pond", "in the pond", "swim"],
-                    ans: 0,
+                    q: "What is the plural form of <em>'foot'</em>?",
+                    opts: ["Foots", "Feet", "Feets", "Footes"],
+                    ans: 1,
                     explanations: [
-                        "Correct! 'The yellow ducks' are performing the action.",
-                        "Incorrect. This is the predicate.",
-                        "Incorrect. This is a prepositional phrase.",
-                        "Incorrect. This is the verb."
+                        "Incorrect. 'Foot' uses internal vowel modification, not an '-s' suffix.",
+                        "Correct! 'Foot' changes 'oo' to 'ee' to form the plural 'feet'.",
+                        "Incorrect. 'Feet' is already plural; adding '-s' is redundant.",
+                        "Incorrect. 'Footes' is ungrammatical."
                     ]
                 },
                 {
-                    q: "Identify the predicate in: <em>'Rohan reads a storybook every night.'</em>",
-                    opts: ["reads a storybook every night", "Rohan", "a storybook", "every night"],
-                    ans: 0,
+                    q: "Choose the plural form of <em>'goose'</em>.",
+                    opts: ["Gooses", "Geeses", "Geese", "Goosies"],
+                    ans: 2,
                     explanations: [
-                        "Correct! 'reads a storybook every night' includes the verb and details the action.",
-                        "Incorrect. 'Rohan' is the subject.",
-                        "Incorrect. This is the object.",
-                        "Incorrect. This is a time expression."
+                        "Incorrect. 'Goose' does not take an '-s' suffix.",
+                        "Incorrect. 'Geese' is already plural; adding '-s' is incorrect.",
+                        "Correct! 'Goose' is an irregular noun changing 'oo' to 'ee' (geese).",
+                        "Incorrect. 'Goosies' is an informal/childish term."
                     ]
                 },
                 {
-                    q: "In <em>'Birds fly in the sky,'</em> the word <em>'Birds'</em> is the:",
-                    opts: ["Subject", "Predicate", "Verb", "Object"],
-                    ans: 0,
+                    q: "What is the plural form of <em>'ox'</em>?",
+                    opts: ["Oxes", "Oxen", "Oxs", "Oxen's"],
+                    ans: 1,
                     explanations: [
-                        "Correct! 'Birds' is the subject performing the action.",
-                        "Incorrect. 'fly in the sky' is the predicate.",
-                        "Incorrect. 'fly' is the verb.",
-                        "Incorrect. 'sky' is the object of preposition."
+                        "Incorrect. 'Ox' takes the historic Germanic plural suffix '-en'.",
+                        "Correct! 'Ox' becomes 'oxen' in plural (one of the few remaining '-en' plurals in English).",
+                        "Incorrect. 'Oxs' is misspelled.",
+                        "Incorrect. 'Oxen's' is possessive plural."
                     ]
                 },
                 {
-                    q: "Which part of the sentence contains the main action verb?",
-                    opts: ["Predicate", "Subject", "Capital letter", "Punctuation"],
+                    q: "What is the plural form of <em>'phenomenon'</em>?",
+                    opts: ["Phenomena", "Phenomenons", "Phenomenas", "Phenomenies"],
                     ans: 0,
                     explanations: [
-                        "Correct! The predicate always contains the verb and tells what the subject does.",
-                        "Incorrect. The subject names who performs the action.",
-                        "Incorrect. Capitalization is a formatting rule.",
-                        "Incorrect. Punctuation marks structure."
+                        "Correct! Greek loanwords ending in '-on' change to '-a' in plural (phenomenon -> phenomena).",
+                        "Incorrect. 'Phenomenons' is non-standard in formal usage.",
+                        "Incorrect. 'Phenomena' is already plural, so adding '-s' is incorrect.",
+                        "Incorrect. 'Phenomenies' is ungrammatical."
                     ]
                 },
                 {
-                    q: "Find the subject: <em>'The tall tower stands in the center of the city.'</em>",
-                    opts: ["The tall tower", "stands in the center", "center of the city", "stands"],
-                    ans: 0,
+                    q: "Which word is the correct plural form of <em>'thesis'</em>?",
+                    opts: ["Thesises", "Thesi", "Thesis", "Theses"],
+                    ans: 3,
                     explanations: [
-                        "Correct! 'The tall tower' is the subject being described.",
-                        "Incorrect. This is part of the predicate.",
-                        "Incorrect. This is a prepositional phrase.",
-                        "Incorrect. This is the verb."
+                        "Incorrect. Words ending in '-is' change to '-es', not '-ises'.",
+                        "Incorrect. 'Thesi' is incomplete.",
+                        "Incorrect. 'Thesis' is singular.",
+                        "Correct! Greek origin words ending in '-is' replace '-is' with '-es' (thesis -> theses)."
                     ]
                 },
                 {
-                    q: "What is the SUBJECT in this command: <em>'Open your books to page 10'</em>?",
-                    opts: ["You (understood)", "Books", "Page 10", "Open"],
-                    ans: 0,
+                    q: "What is the plural form of <em>'roof'</em>?",
+                    opts: ["Roofes", "Roofs", "Rooves", "Roofies"],
+                    ans: 1,
                     explanations: [
-                        "Correct! Imperative sentences (commands) have an implied/understood subject 'You'.",
-                        "Incorrect. 'Books' is the direct object.",
-                        "Incorrect. 'Page 10' is part of a phrase.",
-                        "Incorrect. 'Open' is the imperative verb."
+                        "Incorrect. 'Roofes' is ungrammatical.",
+                        "Correct! 'Roof' is an exception to the '-f -> -ves' rule and takes a simple '-s'.",
+                        "Incorrect. 'Rooves' is an archaic spelling; 'roofs' is modern standard.",
+                        "Incorrect. 'Roofies' is slang and unrelated."
                     ]
                 },
                 {
-                    q: "Find the COMPLETE subject in: <em>'The little brown rabbit with long ears hopped away.'</em>",
-                    opts: ["The little brown rabbit with long ears", "The little brown rabbit", "hopped away", "long ears"],
+                    q: "What is the plural form of <em>'life'</em>?",
+                    opts: ["Lives", "Lifes", "Live", "Lifess"],
                     ans: 0,
                     explanations: [
-                        "Correct! The complete subject includes all adjectives and descriptive phrases attached to 'rabbit'.",
-                        "Incorrect. This leaves out the modifying phrase 'with long ears'.",
-                        "Incorrect. 'hopped away' is the predicate.",
-                        "Incorrect. 'long ears' is part of a modifier."
-                    ]
-                },
-                {
-                    q: "In the sentence <em>'Under the big oak tree slept a small puppy,'</em> what is the SUBJECT?",
-                    opts: ["a small puppy", "Under the big oak tree", "slept", "oak tree"],
-                    ans: 0,
-                    explanations: [
-                        "Correct! Even though it comes at the end (inverted order), 'a small puppy' is the noun doing the sleeping.",
-                        "Incorrect. This is a place phrase at the start.",
-                        "Incorrect. 'slept' is the verb.",
-                        "Incorrect. Part of the prepositional phrase."
-                    ]
-                },
-                {
-                    q: "Identify the SIMPLE predicate (only the verb) in: <em>'The angry thunderstorm rattled our bedroom windows.'</em>",
-                    opts: ["rattled", "The angry thunderstorm", "rattled our bedroom windows", "windows"],
-                    ans: 0,
-                    explanations: [
-                        "Correct! The simple predicate is strictly the main action verb 'rattled'.",
-                        "Incorrect. This is the complete subject.",
-                        "Incorrect. This is the complete predicate.",
-                        "Incorrect. 'windows' is the direct object."
-                    ]
-                },
-                {
-                    q: "What is the predicate in: <em>'Neither my brother nor my sister likes bitter gourd'</em>?",
-                    opts: ["likes bitter gourd", "Neither my brother", "nor my sister", "my brother nor my sister"],
-                    ans: 0,
-                    explanations: [
-                        "Correct! 'likes bitter gourd' contains the verb and states the action/preference.",
-                        "Incorrect. Part of the compound subject.",
-                        "Incorrect. Part of the compound subject.",
-                        "Incorrect. The compound subject."
-                    ]
-                },
-                {
-                    q: "Choose the subject that correctly completes the sentence: <em>'_______ flew across the ocean.'</em>",
-                    opts: ["A flock of wild geese", "Softly and quietly", "Soared high", "Yesterday afternoon"],
-                    ans: 0,
-                    explanations: [
-                        "Correct! 'A flock of wild geese' is a noun phrase that serves as a valid subject.",
-                        "Incorrect. Adverbs cannot act as subjects.",
-                        "Incorrect. This is a verb phrase.",
-                        "Incorrect. This is a time adverbial."
-                    ]
-                },
-                {
-                    q: "Which option correctly divides the sentence into Subject | Predicate? <br><em>'An honest man always speaks the truth.'</em>",
-                    opts: ["An honest man | always speaks the truth", "An honest | man always speaks the truth", "An honest man always | speaks the truth", "An honest man always speaks | the truth"],
-                    ans: 0,
-                    explanations: [
-                        "Correct! 'An honest man' (Subject) | 'always speaks the truth' (Predicate).",
-                        "Incorrect. Splits the subject noun phrase.",
-                        "Incorrect. Puts the adverb 'always' on the wrong side.",
-                        "Incorrect. Splits the verb phrase."
+                        "Correct! Nouns ending in '-fe' change '-fe' to '-ves' (life -> lives).",
+                        "Incorrect. 'Lifes' is incorrect for the plural noun.",
+                        "Incorrect. 'Live' is an adjective or verb.",
+                        "Incorrect. 'Lifess' is misspelled."
                     ]
                 }
             ],
             "C": [
                 {
-                    q: "Choose the correct Simple Present tense verb: <br><em>'She ________ to school every morning.'</em>",
-                    opts: ["walks", "walked", "walking", "will walk"],
-                    ans: 0,
+                    q: "Choose the correct plural form of <em>'baby'</em>.",
+                    opts: ["Babys", "Babyes", "Babies", "Babis"],
+                    ans: 2,
                     explanations: [
-                        "Correct! 'walks' is Simple Present tense matching singular subject 'She' for a routine.",
-                        "Incorrect. 'walked' is past tense.",
-                        "Incorrect. 'walking' needs a helping verb (is walking).",
-                        "Incorrect. 'will walk' is future tense."
+                        "Incorrect. Nouns ending in consonant + 'y' drop 'y' and add '-ies'.",
+                        "Incorrect. 'Babyes' is misspelled.",
+                        "Correct! Change final 'y' preceded by a consonant to 'i' and add '-es' (baby -> babies).",
+                        "Incorrect. 'Babis' is misspelled."
                     ]
                 },
                 {
-                    q: "Fill in the blank with the Simple Past tense: <br><em>'Yesterday, I ________ a beautiful bird in the garden.'</em>",
-                    opts: ["saw", "see", "seeing", "will see"],
-                    ans: 0,
+                    q: "What is the plural form of <em>'deer'</em>?",
+                    opts: ["Deers", "Deer", "Deeres", "Deeries"],
+                    ans: 1,
                     explanations: [
-                        "Correct! 'saw' is the past tense of 'see'.",
-                        "Incorrect. 'see' is present tense.",
-                        "Incorrect. 'seeing' needs a helping verb.",
-                        "Incorrect. 'will see' is future tense."
+                        "Incorrect. 'Deer' does not take an '-s' in standard plural usage.",
+                        "Correct! 'Deer' is an uninflected plural (singular and plural are identical).",
+                        "Incorrect. 'Deeres' is ungrammatical.",
+                        "Incorrect. 'Deeries' is an informal variant."
                     ]
                 },
                 {
-                    q: "Fill in the blank with the Simple Future tense: <br><em>'Tomorrow, my uncle ________ us.'</em>",
-                    opts: ["will visit", "visited", "visits", "visiting"],
-                    ans: 0,
+                    q: "What is the plural form of <em>'criterion'</em>?",
+                    opts: ["Criterions", "Criteria", "Criterias", "Criterium"],
+                    ans: 1,
                     explanations: [
-                        "Correct! 'will visit' indicates a future action.",
-                        "Incorrect. 'visited' is past tense.",
-                        "Incorrect. 'visits' is simple present.",
-                        "Incorrect. Incomplete verb form."
+                        "Incorrect. 'Criterions' is non-standard.",
+                        "Correct! Greek loanwords ending in '-on' change to '-a' in plural (criterion -> criteria).",
+                        "Incorrect. 'Criteria' is already plural; adding '-s' is redundant.",
+                        "Incorrect. 'Criterium' is a bicycle race term."
                     ]
                 },
                 {
-                    q: "Identify the tense of the sentence: <em>'The baby is crying loudly.'</em>",
-                    opts: ["Present Continuous Tense", "Simple Present Tense", "Simple Past Tense", "Simple Future Tense"],
-                    ans: 0,
+                    q: "What is the plural form of <em>'piano'</em>?",
+                    opts: ["Pianoes", "Pianies", "Pianos", "Pianoi"],
+                    ans: 2,
                     explanations: [
-                        "Correct! 'is crying' (is + verb-ing) forms Present Continuous Tense.",
-                        "Incorrect. Simple Present would be 'cries'.",
-                        "Incorrect. Simple Past would be 'cried'.",
-                        "Incorrect. Future would be 'will cry'."
+                        "Incorrect. Italian musical loanwords ending in 'o' take simple '-s'.",
+                        "Incorrect. 'Pianies' is misspelled.",
+                        "Correct! Musical terms ending in 'o' (piano, solo, soprano) take '-s'.",
+                        "Incorrect. 'Pianoi' is ungrammatical."
                     ]
                 },
                 {
-                    q: "Choose the correct verb form for Simple Past: <br><em>'The dogs ________ loudly last night.'</em>",
-                    opts: ["barked", "bark", "barking", "will bark"],
-                    ans: 0,
+                    q: "Choose the correct plural form of <em>'bus'</em>.",
+                    opts: ["Busies", "Buse", "Busess", "Buses"],
+                    ans: 3,
                     explanations: [
-                        "Correct! 'barked' is past tense, matching 'last night'.",
-                        "Incorrect. 'bark' is present tense.",
-                        "Incorrect. Requires auxiliary verb.",
-                        "Incorrect. 'will bark' is future tense."
+                        "Incorrect. 'Busies' is a verb form.",
+                        "Incorrect. 'Buse' is incomplete.",
+                        "Incorrect. 'Busess' is misspelled.",
+                        "Correct! Nouns ending in '-s' add '-es' to form the plural (bus -> buses)."
                     ]
                 },
                 {
-                    q: "<em>'We will go to the water park next Sunday.'</em> This sentence is in the:",
-                    opts: ["Simple Future Tense", "Simple Past Tense", "Present Continuous Tense", "Simple Present Tense"],
+                    q: "What is the plural form of <em>'half'</em>?",
+                    opts: ["Halves", "Halfs", "Halfes", "Halve"],
                     ans: 0,
                     explanations: [
-                        "Correct! 'will go' specifies a future action.",
-                        "Incorrect. Past would be 'went'.",
-                        "Incorrect. Continuous would be 'are going'.",
-                        "Incorrect. Simple present would be 'go'."
+                        "Correct! Most nouns ending in '-f' change '-f' to '-ves' (half -> halves).",
+                        "Incorrect. 'Halfs' is non-standard for the noun.",
+                        "Incorrect. 'Halfes' is misspelled.",
+                        "Incorrect. 'Halve' is the verb form."
                     ]
                 },
                 {
-                    q: "What is the past tense of the verb <em>'buy'</em>?",
-                    opts: ["bought", "buyed", "buys", "buying"],
-                    ans: 0,
+                    q: "What is the plural form of <em>'series'</em>?",
+                    opts: ["Serieses", "Seri", "Series", "Series'"],
+                    ans: 2,
                     explanations: [
-                        "Correct! 'buy' is an irregular verb whose past tense is 'bought'.",
-                        "Incorrect. 'buyed' is grammatically incorrect.",
-                        "Incorrect. 'buys' is third-person present tense.",
-                        "Incorrect. 'buying' is the present participle."
+                        "Incorrect. 'Serieses' is ungrammatical.",
+                        "Incorrect. 'Seri' is incomplete.",
+                        "Correct! 'Series' is identical in both singular and plural forms.",
+                        "Incorrect. 'Series'' is possessive plural."
                     ]
                 },
                 {
-                    q: "Fill in the blank with Present Continuous tense: <br><em>'Look! The boys ________ football in the ground.'</em>",
-                    opts: ["are playing", "played", "will play", "plays"],
-                    ans: 0,
+                    q: "Choose the correct plural form of <em>'shelf'</em>.",
+                    opts: ["Shelfs", "Shelfes", "Shelve", "Shelves"],
+                    ans: 3,
                     explanations: [
-                        "Correct! 'are playing' shows an action happening right now (plural subject 'boys').",
-                        "Incorrect. 'played' is past tense.",
-                        "Incorrect. 'will play' is future tense.",
-                        "Incorrect. 'plays' is singular present tense."
+                        "Incorrect. 'Shelfs' is non-standard.",
+                        "Incorrect. 'Shelfes' is misspelled.",
+                        "Incorrect. 'Shelve' is the verb form.",
+                        "Correct! Drop the '-f' and add '-ves' (shelf -> shelves)."
                     ]
                 },
                 {
-                    q: "Choose the sentence that is written in the Past Continuous Tense:",
-                    opts: ["Tina was painting a colorful canvas when I arrived.", "Tina painted a colorful canvas.", "Tina will paint a colorful canvas.", "Tina paints a colorful canvas every day."],
-                    ans: 0,
+                    q: "What is the plural form of <em>'volcano'</em>?",
+                    opts: ["Volcanoes", "Volcanos", "Volcanes", "Both A and B"],
+                    ans: 3,
                     explanations: [
-                        "Correct! 'was painting' (was + verb-ing) is Past Continuous Tense.",
-                        "Incorrect. 'painted' is Simple Past.",
-                        "Incorrect. 'will paint' is Simple Future.",
-                        "Incorrect. 'paints' is Simple Present."
+                        "Partially correct, but 'Volcanos' is also accepted.",
+                        "Partially correct, but 'Volcanoes' is also accepted.",
+                        "Incorrect. 'Volcanes' is misspelled.",
+                        "Correct! Both 'volcanoes' and 'volcanos' are accepted plural spellings."
                     ]
                 },
                 {
-                    q: "Identify the INCORRECT verb usage in this past tense sentence: <br><em>'Yesterday, Rahul runned fast and winned the race.'</em>",
-                    opts: ["runned / winned", "Yesterday", "fast", "race"],
-                    ans: 0,
+                    q: "What is the plural form of <em>'index'</em>?",
+                    opts: ["Indexes", "Indices", "Both A and B", "Indeces"],
+                    ans: 2,
                     explanations: [
-                        "Correct! 'run' and 'win' are irregular verbs; their past forms should be 'ran' and 'won'.",
-                        "Incorrect. 'Yesterday' is correct time indicator.",
-                        "Incorrect. 'fast' is correct adverb.",
-                        "Incorrect. 'race' is correct noun."
-                    ]
-                },
-                {
-                    q: "Which sentence expresses an action happening RIGHT NOW?",
-                    opts: ["Grandma is baking a delicious cake in the kitchen.", "Grandma bakes delicious cakes on weekends.", "Grandma baked a delicious cake yesterday.", "Grandma will bake a cake tomorrow."],
-                    ans: 0,
-                    explanations: [
-                        "Correct! Present continuous ('is baking') describes an ongoing action at the moment.",
-                        "Incorrect. Describes a habitual routine.",
-                        "Incorrect. Describes a completed past action.",
-                        "Incorrect. Describes a future action."
-                    ]
-                },
-                {
-                    q: "Change the following sentence into Simple Past Tense: <br><em>'He catches the ball easily.'</em>",
-                    opts: ["He caught the ball easily.", "He is catching the ball easily.", "He will catch the ball easily.", "He catched the ball easily."],
-                    ans: 0,
-                    explanations: [
-                        "Correct! Past tense of 'catch' is irregular: 'caught'.",
-                        "Incorrect. Present continuous.",
-                        "Incorrect. Simple future.",
-                        "Incorrect. 'catched' is an invalid word."
-                    ]
-                },
-                {
-                    q: "Fill in the blanks with the correct pair of verbs: <br><em>'While we ________ in the park, it suddenly ________ to rain.'</em>",
-                    opts: ["were playing / started", "played / starting", "are playing / will start", "play / starts"],
-                    ans: 0,
-                    explanations: [
-                        "Correct! 'were playing' (continuous background action) + 'started' (interrupting past action).",
-                        "Incorrect. Incorrect tense combination.",
-                        "Incorrect. Mismatches present and future.",
-                        "Incorrect. Present tense routine."
-                    ]
-                },
-                {
-                    q: "Select the option that correctly converts <em>'They fly kites'</em> to Future Continuous Tense:",
-                    opts: ["They will be flying kites.", "They will fly kites.", "They were flying kites.", "They flew kites."],
-                    ans: 0,
-                    explanations: [
-                        "Correct! 'will be flying' (will + be + verb-ing) forms Future Continuous.",
-                        "Incorrect. Simple Future Tense.",
-                        "Incorrect. Past Continuous Tense.",
-                        "Incorrect. Simple Past Tense."
-                    ]
-                },
-                {
-                    q: "Choose the sentence with the CORRECT tense usage:",
-                    opts: ["She always finishes her homework on time.", "Last week, I write a letter to my friend.", "Next year, we visited London.", "They are go to the market right now."],
-                    ans: 0,
-                    explanations: [
-                        "Correct! 'always finishes' correctly uses Simple Present for a regular habit.",
-                        "Incorrect. Should be 'wrote' for last week.",
-                        "Incorrect. Should be 'will visit' for next year.",
-                        "Incorrect. Should be 'are going'."
-                    ]
-                },
-                {
-                    q: "Fill in the blank with the correct preposition: <br><em>'The sleepy cat is resting ________ the table.'</em>",
-                    opts: ["under", "between", "through", "into"],
-                    ans: 0,
-                    explanations: [
-                        "Correct! 'under' indicates resting beneath the surface of the table.",
-                        "Incorrect. 'between' requires two reference items.",
-                        "Incorrect. 'through' indicates movement across an interior.",
-                        "Incorrect. 'into' shows motion toward the inside."
-                    ]
-                },
-                {
-                    q: "Fill in the blank: <br><em>'Keep your books ________ the study desk.'</em>",
-                    opts: ["on", "in", "at", "into"],
-                    ans: 0,
-                    explanations: [
-                        "Correct! 'on' shows position resting on top of a flat surface.",
-                        "Incorrect. 'in' implies inside an enclosed space.",
-                        "Incorrect. 'at' denotes a general location point.",
-                        "Incorrect. 'into' implies movement inside."
-                    ]
-                },
-                {
-                    q: "Fill in the blank: <br><em>'The sun shines bright ________ the daytime.'</em>",
-                    opts: ["during", "under", "between", "behind"],
-                    ans: 0,
-                    explanations: [
-                        "Correct! 'during' expresses a time period throughout which an event happens.",
-                        "Incorrect. 'under' means beneath.",
-                        "Incorrect. 'between' refers to middle of two points.",
-                        "Incorrect. 'behind' means at the back of."
-                    ]
-                },
-                {
-                    q: "Choose the correct preposition: <br><em>'The brave swimmer jumped ________ the cold river.'</em>",
-                    opts: ["into", "in", "on", "onto"],
-                    ans: 0,
-                    explanations: [
-                        "Correct! 'into' expresses movement entering water/space from the outside.",
-                        "Incorrect. 'in' describes static position inside.",
-                        "Incorrect. 'on' indicates surface contact.",
-                        "Incorrect. 'onto' indicates movement onto a surface."
-                    ]
-                },
-                {
-                    q: "Choose the correct preposition to fill in the blank: <br><em>'Divide these sweet apples ________ the two sisters.'</em>",
-                    opts: ["between", "among", "with", "through"],
-                    ans: 0,
-                    explanations: [
-                        "Correct! Use 'between' when sharing or dividing strictly among two people.",
-                        "Incorrect. 'among' is used for three or more people.",
-                        "Incorrect. 'with' indicates accompaniment.",
-                        "Incorrect. 'through' indicates passage."
+                        "Partially correct, but 'Indices' is also accepted in technical contexts.",
+                        "Partially correct, but 'Indexes' is also accepted in general contexts.",
+                        "Correct! Both 'indexes' (general) and 'indices' (math/technical) are valid plurals.",
+                        "Incorrect. 'Indeces' is misspelled."
                     ]
                 }
             ]
         };
 
         const secBanners = {
-            "A": "Section A: Sentence and Phrase (15 Questions)",
-            "B": "Section B: Subject and Predicate (15 Questions)",
-            "C": "Section C: Tenses & Prepositions (20 Questions)"
+            "A": "Section A: Irregular & Common Nouns (10 Questions)",
+            "B": "Section B: Greek/Latin Roots & Rules (10 Questions)",
+            "C": "Section C: Advanced & Special Forms (10 Questions)"
         };
 
         // Helper to shuffle options dynamically on load
@@ -1043,7 +823,7 @@
             const board = document.getElementById('quiz-board');
             board.innerHTML = `<h2 class="section-banner">${secBanners[key]}</h2>`;
             
-            let offset = key === 'A' ? 1 : key === 'B' ? 16 : 31;
+            let offset = key === 'A' ? 1 : key === 'B' ? 11 : 21;
 
             database[key].forEach((item, index) => {
                 const globalQNum = offset + index;
@@ -1073,7 +853,7 @@
                 });
 
                 card.innerHTML = `
-                    <div class="q-badge">Question ${globalQNum} / 50</div>
+                    <div class="q-badge">Question ${globalQNum} / 30</div>
                     <div class="q-text">${item.q}</div>
                     <div class="options-container">${optBuilder}</div>
                 `;
@@ -1099,7 +879,7 @@
                 
                 if(!lockedAnswers.has(qNum)) {
                     lockedAnswers.add(qNum);
-                    document.getElementById('score-val').innerText = `${lockedAnswers.size}/50`;
+                    document.getElementById('score-val').innerText = `${lockedAnswers.size}/30`;
                 }
             }
         }
@@ -1117,7 +897,7 @@
             const m = Math.floor(totalSeconds / 60);
             const s = totalSeconds % 60;
             
-            const totalQuestions = 50;
+            const totalQuestions = 30;
             const attempted = lockedAnswers.size;
             const correct = correctAnswersCount;
             const wrong = attempted - correct;
@@ -1137,10 +917,10 @@
             document.getElementById('mod-left-text').innerText = left;
             
             const msgBox = document.getElementById('mod-msg-text');
-            if (obtainedMarks >= 80) msgBox.innerHTML = "<span class='highlight' style='background:transparent; padding:0; text-shadow:0 0 10px rgba(0,180,216,0.5); color:var(--cyan-accent);'>Grammar Master!</span> Outstanding accuracy! Your understanding of sentences, subjects, tenses, and prepositions is top tier.";
-            else if (obtainedMarks >= 50) msgBox.innerHTML = "<span class='highlight' style='background:transparent; padding:0; text-shadow:0 0 10px rgba(255,234,0,0.5); color:var(--yellow);'>Great Job!</span> Solid performance across all chapters. A quick review of tricky tenses and prepositions will make it perfect.";
-            else if (obtainedMarks >= 30) msgBox.innerHTML = "<span class='highlight' style='background:transparent; padding:0; text-shadow:0 0 15px rgba(0,180,216,0.6);'>Good Effort.</span> You have the basics down! Spend some extra time identifying subject vs. predicate and verb forms.";
-            else msgBox.innerHTML = "<span style='color:#F43F5E; font-weight:700;'>Needs Revision.</span> Re-read the chapter rules for tenses and phrases, then try the assessment once more!";
+            if (obtainedMarks >= 48) msgBox.innerHTML = "<span class='highlight' style='background:transparent; padding:0; text-shadow:0 0 10px rgba(0,180,216,0.5); color:var(--cyan-accent);'>Singular & Plural Master!</span> Outstanding accuracy! Your understanding of regular, irregular, and foreign noun plurals is top tier.";
+            else if (obtainedMarks >= 30) msgBox.innerHTML = "<span class='highlight' style='background:transparent; padding:0; text-shadow:0 0 10px rgba(255,234,0,0.5); color:var(--yellow);'>Great Job!</span> Solid performance across all noun rules. A quick review of Greek/Latin plurals will make it perfect.";
+            else if (obtainedMarks >= 18) msgBox.innerHTML = "<span class='highlight' style='background:transparent; padding:0; text-shadow:0 0 15px rgba(0,180,216,0.6);'>Good Effort.</span> You have the basics down! Spend some extra time identifying tricky irregular plurals.";
+            else msgBox.innerHTML = "<span style='color:#F43F5E; font-weight:700;'>Needs Revision.</span> Re-read the rules for irregular nouns and Latin/Greek roots, then try the assessment once more!";
             
             document.getElementById('result-modal').classList.add('active');
         };
